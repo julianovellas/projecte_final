@@ -31,20 +31,23 @@ class ArtistaSolista : public Artista {
 private:
     string instrument;
     bool ambBanda;
+    int microfonsNecessaris;
 
 public:
     ArtistaSolista(const string& nom, const string& genere, int duradaMin,
-        const string& instrument, bool ambBanda)
-        : Artista(nom, genere, duradaMin), instrument(instrument), ambBanda(ambBanda) {
+        const string& instrument, bool ambBanda, int numMicrofons)
+        : Artista(nom, genere, duradaMin), instrument(instrument), ambBanda(ambBanda), microfonsNecessaris(numMicrofons) {
     }
 
     void mostrarFitxa() const override {
+        cout << "Nom: " << nom << " || Genere: " << genere << " || Durada: " << duradaMin << " minuts" << " || Instrument: " 
+            << instrument << " | Acompanyat de banda: " << (ambBanda ? "Si" : "No") << " || Microfons necessaris: "<< microfonsNecessaris <<endl;
         // TODO: Mostrar dades del solista
     }
 
     int calcularTempsProvaSo() const override {
         // TODO: Retornar minuts de prova de so
-        return 0;
+        return ambBanda ? 40 : 20;
     }
 };
 
@@ -53,14 +56,17 @@ class Banda : public Artista {
 private:
     int numComponents;
     int canalsSo;
+    string nomDiscografica;
 
 public:
     Banda(const string& nom, const string& genere, int duradaMin,
-        int numComponents, int canalsSo)
-        : Artista(nom, genere, duradaMin), numComponents(numComponents), canalsSo(canalsSo) {
+        int numComponents, int canalsSo, string nomDiscografica)
+        : Artista(nom, genere, duradaMin), numComponents(numComponents), canalsSo(canalsSo) , nomDiscografica(nomDiscografica){
     }
 
     void mostrarFitxa() const override {
+        cout << "Nom: " << nom << " || Genere: " << genere << " || Durada: " << duradaMin << " minuts" << " || Components: " 
+            << numComponents << " || Canals de so: " << canalsSo << " || Nom de la discografiaca: "<< nomDiscografica << endl;
         // TODO: Mostrar dades de la banda
     }
 
@@ -73,17 +79,36 @@ public:
 // 4. Escenari
 class Escenari {
 private:
+    string id;
     string nom;
     int capacitat;
-    bool accessible;
-    bool areaVIP;
+    bool areaAccessible;
+    bool accesAccessible;
+    bool teAreaVIP;
+    vector<Concert*> programmacio;
 
 public:
-    Escenari(const string& nom, int capacitat, bool accessible, bool areaVIP)
-        : nom(nom), capacitat(capacitat), accessible(accessible), areaVIP(areaVIP) {
+    Escenari(const string& id, const string& nom, int capacitat, bool areaAccessible, bool accesAccessible, bool areaVIP)
+        : id(id), nom(nom), capacitat(capacitat), areaAccessible(areaAccessible), accesAccessible(accesAccessible), teAreaVIP(areaVIP) {
     }
 
     // TODO: Getters i mètode per mostrar dades de l'escenari
+    
+    bool teSolapament(int inici, int fi) const {
+        // TODO: Comprovar solapaments amb els concerts de 'programacio'
+        return false;
+    }
+
+    void afegirConcert(Concert& c) {
+        
+    }
+
+    void mostrarProgramacio() const {
+      
+    }
+    bool esAccessible() const { return accesAccessible && areaAccessible; }
+    bool getTeAreaVIP() const { return teAreaVIP; }
+    string getId() const { return id; }
     string getNom() const { return nom; }
     int getCapacitat() const { return capacitat; }
 };
@@ -91,6 +116,8 @@ public:
 // 5. Concert
 class Concert {
 private:
+    string id;
+    string estat;
     string nomArtista;
     string nomEscenari;
     int horaInici; // Ex: 1800 per 18:00
